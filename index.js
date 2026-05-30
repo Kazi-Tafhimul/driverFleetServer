@@ -6,8 +6,7 @@ dotenv.config();
 const app = express();
 app.use(cors());
 const port = process.env.PORT || 8080;
-//username = driverfleet;
-//pass  = iPqIEdXDRyRUW3aN
+
 
 
 const uri = "mongodb+srv://driverfleet:iPqIEdXDRyRUW3aN@tafhim.c2vdyie.mongodb.net/?appName=Tafhim";
