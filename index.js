@@ -25,7 +25,22 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
+   // await client.db("admin").command({ ping: 1 });
+   const db = client.db("driverfleet");
+   const carCollection = db.collection("cars");
+     app.get("/car", async (req, res) => {
+        const {search, type} = req.query;
+        let query = {};
+        if(search){
+            query.carName = {$regex:search, $options:"i"};
+        }
+        if(type && type!=="All"){
+            query.carType = type;
+
+        }
+        const result = await carCollection.find(query).toArray();
+        res.json(result);
+    })
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
